@@ -9,4 +9,5 @@ CONTRIBUTING.md    export-ignore
 phpstan.neon.dist  export-ignore
 phpstan-tests.neon.dist export-ignore
 phpunit.xml.dist   export-ignore
+rector.php         export-ignore
 README.md          export-ignore
