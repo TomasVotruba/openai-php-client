@@ -63,7 +63,7 @@ final class OutputConfigurationUpdateToolEntry implements ResponseContract
      */
     public function toArray(): array
     {
-        if ($this->reference !== null) {
+        if ($this->reference instanceof OutputConfigurationUpdateToolReference) {
             return ['reference' => $this->reference->toArray()];
         }
 

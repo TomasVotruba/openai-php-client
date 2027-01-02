@@ -61,15 +61,15 @@ final class OutputConfigurationUpdate implements ResponseContract
             'type' => $this->type,
         ];
 
-        if ($this->reasoning !== null) {
+        if ($this->reasoning instanceof OutputConfigurationUpdateReasoning) {
             $data['reasoning'] = $this->reasoning->toArray();
         }
 
-        if ($this->text !== null) {
+        if ($this->text instanceof OutputConfigurationUpdateText) {
             $data['text'] = $this->text->toArray();
         }
 
-        if ($this->tools !== null) {
+        if ($this->tools instanceof OutputConfigurationUpdateTools) {
             $data['tools'] = $this->tools->toArray();
         }
 

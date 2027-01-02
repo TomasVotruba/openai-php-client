@@ -51,7 +51,7 @@ final class OutputConfigurationUpdateReasoning implements ResponseContract
             $data['effort'] = $this->effort;
         }
 
-        if ($this->experimental !== null) {
+        if ($this->experimental instanceof OutputConfigurationUpdateReasoningExperimental) {
             $data['experimental'] = $this->experimental->toArray();
         }
 
