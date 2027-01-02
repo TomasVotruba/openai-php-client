@@ -389,7 +389,7 @@ test('error type may be a gemini status', function (string $requestMethod) {
         ->once()
         ->andReturn($response);
 
-    expect(fn () => $this->http->$requestMethod($payload))
+    expect(fn () => $this->http->{$requestMethod}($payload))
         ->toThrow(function (ErrorException $e) {
             expect($e->getMessage())->toBe('Invalid JSON payload received. Unknown name "ddd": Cannot find field.')
                 ->and($e->getErrorMessage())->toBe('Invalid JSON payload received. Unknown name "ddd": Cannot find field.')
@@ -416,7 +416,7 @@ test('error type ignores a status that is not a string', function (string $reque
         ->once()
         ->andReturn($response);
 
-    expect(fn () => $this->http->$requestMethod($payload))
+    expect(fn () => $this->http->{$requestMethod}($payload))
         ->toThrow(function (ErrorException $e) {
             expect($e->getErrorType())->toBeNull()
                 ->and($e->getErrorCode())->toBe('content_filter');
@@ -440,7 +440,7 @@ test('error type prefers type over status', function (string $requestMethod) {
         ->once()
         ->andReturn($response);
 
-    expect(fn () => $this->http->$requestMethod($payload))
+    expect(fn () => $this->http->{$requestMethod}($payload))
         ->toThrow(function (ErrorException $e) {
             expect($e->getErrorType())->toBe('invalid_request_error');
         });
