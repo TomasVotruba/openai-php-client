@@ -116,7 +116,7 @@ test('transcribe to text streaming', function () {
         'file' => audioFileResource(),
         'model' => 'gpt-4o-transcribe',
         'stream' => true,
-    ], $response, false);
+    ], $response, validateParams: false);
 
     $result = $client->audio()->transcribeStreamed([
         'file' => audioFileResource(),
@@ -146,7 +146,7 @@ test('transcribe diarized speech streaming', function () {
         'model' => 'gpt-4o-transcribe-diarize',
         'response_format' => 'diarized_json',
         'stream' => true,
-    ], $response, false);
+    ], $response, validateParams: false);
 
     $result = $client->audio()->transcribeStreamed([
         'file' => audioFileResource(),
