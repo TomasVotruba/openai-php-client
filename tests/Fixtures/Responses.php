@@ -76,6 +76,9 @@ function createResponseResource(): array
     ];
 }
 
+/**
+ * @return array<string, mixed>
+ */
 function createResponseStoredPromptResource(): array
 {
     return [

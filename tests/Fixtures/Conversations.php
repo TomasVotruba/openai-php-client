@@ -44,6 +44,9 @@ function conversationItemResource(): array
     ];
 }
 
+/**
+ * @return array<string, mixed>
+ */
 function conversationItemListResource(): array
 {
     return [
